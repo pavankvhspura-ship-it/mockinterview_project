@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/entries';
-
+const API_URL = 'https://YOUR-BACKEND-NAME.onrender.com/api/entries';
 export default function App() {
   const [entries, setEntries] = useState([]);
   const [analytics, setAnalytics] = useState([]);
