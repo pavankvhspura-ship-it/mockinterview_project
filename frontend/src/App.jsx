@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = 'https://mockinterview-project.onrender.com';
+const API_URL = 'https://mockinterview-project.onrender.com/api/entries';
 export default function App() {
   const [entries, setEntries] = useState([]);
   const [analytics, setAnalytics] = useState([]);
@@ -18,22 +18,22 @@ export default function App() {
     goal: ''
   });
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch(API_URL);
-      if (!res.ok) throw new Error('Failed to fetch journal entries');
-      const data = await res.json();
-      setEntries(data.entries);
-      setAnalytics(data.analytics);
-      setError('');
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+const fetchData = async () => {
+  try {
+    setLoading(true);
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to fetch journal entries');
+    setEntries(Array.isArray(data.entries) ? data.entries : []);
+    setAnalytics(Array.isArray(data.analytics) ? data.analytics : []);
+    setError('');
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+};
+  
   useEffect(() => {
     fetchData();
   }, []);
