@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 
-const API_URL = 'https://YOUR-BACKEND-NAME.onrender.com/api/entries';
+const API_URL = 'https://mockinterview-project.onrender.com';
 export default function App() {
   const [entries, setEntries] = useState([]);
   const [analytics, setAnalytics] = useState([]);
